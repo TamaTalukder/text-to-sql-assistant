@@ -2,7 +2,9 @@
 
 Ask a business question in plain English and get the answer from a database. The app turns the question into SQL, checks the SQL for safety, runs it, and explains the result in plain language.
 
-**Live demo:** [https://text-to-sql-assistant-abqmpyezz4qbb3gdapucga.streamlit.app/]
+- The live demo uses a shared free Gemini key, so it can be slow or pause when many people use it at once
+  
+**Live demo:** https://text-to-sql-assistant-abqmpyezz4qbb3gdapucga.streamlit.app/
 
 ## Why I built this
 
@@ -45,7 +47,7 @@ The full walkthrough, with every step and result, is in `Text_to_SQL_Assistant.i
 
 ## How to run
 
-**Option 1: Google Colab (full walkthrough).** Open the notebook in Colab and add a secret named `GEMINI_API_KEY` (free key from [Google AI Studio](https://aistudio.google.com/apikey)). Steps 0 to 9 need only this key. Step 10 also needs a free ngrok account and an `NGROK_TOKEN` secret.
+**Option 1: Google Colab (full walkthrough).** Open the notebook in Colab and add a secret named `GEMINI_API_KEY` (free key from [Google AI Studio](https://aistudio.google.com/apikey)). Run the cells from top to bottom. The last step starts the web app inside Colab, but Colab does not give it a public link, so use the live demo above, or run it locally (Option 2).
 
 **Option 2: locally.** Install the libraries, set the key, and start the app.
 
@@ -77,6 +79,7 @@ Python, SQLite, pandas, Google Gemini API, Streamlit.
 
 - Tested on one database (Northwind) and 20 questions.
 - The scoring does not compare row order.
+- Uploaded files in the web app were not part of the evaluation.
 - The text safety check is strict and also rejects harmless uses of words such as `REPLACE`.
 - Gemini model names change over time. If a call fails with "model not found", update `MODEL` in `app.py`.
 - The free Gemini plan limits requests per minute.
@@ -89,4 +92,4 @@ Northwind sample database (SQLite version): https://github.com/jpwhite3/northwin
 
 **Tama Talukder**
 
-LinkedIn: [https://www.linkedin.com/in/tama-talukder/]
+LinkedIn: https://www.linkedin.com/in/tama-talukder/
